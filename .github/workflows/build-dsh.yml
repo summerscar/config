@@ -1,0 +1,117 @@
+name: 构建 DeepSeek Harness 镜像
+
+on:
+  schedule:
+    # 每天北京时间 03:00 (UTC 19:00)
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '强制重新构建（忽略版本未变化的跳过）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-dsh
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAME: summerscar/deepseek-harness
+  STATE_FILE: deepseek-harness/.build-state.json
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 探测 npm 版本通道
+        id: ver
+        run: |
+          tags_json="$(npm view @deepseek-ai/dsh dist-tags --json)"
+          echo "dist-tags: $tags_json"
+          stable="$(echo "$tags_json" | jq -r '.latest')"
+          alpha="$(echo "$tags_json" | jq -r '.alpha // empty')"
+          echo "stable=$stable" >> "$GITHUB_OUTPUT"
+          echo "alpha=$alpha" >> "$GITHUB_OUTPUT"
+
+      - name: 读取上次构建状态
+        id: prev
+        run: |
+          if [ -f "$STATE_FILE" ]; then
+            echo "old_stable=$(jq -r '.stable // empty' "$STATE_FILE")" >> "$GITHUB_OUTPUT"
+            echo "old_alpha=$(jq -r '.alpha // empty' "$STATE_FILE")" >> "$GITHUB_OUTPUT"
+          else
+            echo "old_stable=" >> "$GITHUB_OUTPUT"
+            echo "old_alpha=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 设置 QEMU
+        if: steps.ver.outputs.stable != steps.prev.outputs.old_stable || steps.ver.outputs.alpha != steps.prev.outputs.old_alpha || inputs.force
+        uses: docker/setup-qemu-action@v3
+
+      - name: 设置 Docker Buildx
+        if: steps.ver.outputs.stable != steps.prev.outputs.old_stable || steps.ver.outputs.alpha != steps.prev.outputs.old_alpha || inputs.force
+        uses: docker/setup-buildx-action@v4
+
+      - name: 登录 Docker Hub
+        if: steps.ver.outputs.stable != steps.prev.outputs.old_stable || steps.ver.outputs.alpha != steps.prev.outputs.old_alpha || inputs.force
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+
+      - name: 构建并推送 stable（版本 tag + latest）
+        if: steps.ver.outputs.stable != steps.prev.outputs.old_stable || inputs.force
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deepseek-harness/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          build-args: |
+            DSH_VERSION=${{ steps.ver.outputs.stable }}
+          tags: |
+            ${{ env.IMAGE_NAME }}:${{ steps.ver.outputs.stable }}
+            ${{ env.IMAGE_NAME }}:latest
+          cache-from: type=gha,scope=dsh-stable
+          cache-to: type=gha,mode=max,scope=dsh-stable
+
+      - name: 构建并推送 alpha（版本 tag + alpha）
+        if: steps.ver.outputs.alpha != '' && (steps.ver.outputs.alpha != steps.prev.outputs.old_alpha || inputs.force)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deepseek-harness/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          build-args: |
+            DSH_VERSION=${{ steps.ver.outputs.alpha }}
+          tags: |
+            ${{ env.IMAGE_NAME }}:${{ steps.ver.outputs.alpha }}
+            ${{ env.IMAGE_NAME }}:alpha
+          cache-from: type=gha,scope=dsh-alpha
+          cache-to: type=gha,mode=max,scope=dsh-alpha
+
+      - name: 更新构建状态
+        if: steps.ver.outputs.stable != steps.prev.outputs.old_stable || steps.ver.outputs.alpha != steps.prev.outputs.old_alpha || inputs.force
+        run: |
+          jq -n \
+            --arg stable "${{ steps.ver.outputs.stable }}" \
+            --arg alpha "${{ steps.ver.outputs.alpha }}" \
+            --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{stable:$stable, alpha:$alpha, built_at:$date}' > "$STATE_FILE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$STATE_FILE"
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: 更新 dsh 镜像构建状态 (stable=${{ steps.ver.outputs.stable }}, alpha=${{ steps.ver.outputs.alpha }})"
+            git push
+          else
+            echo "状态无变化，跳过提交"
+          fi
