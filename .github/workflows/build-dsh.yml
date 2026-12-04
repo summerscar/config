@@ -51,28 +51,53 @@ jobs:
             echo "old_alpha=" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: 判断是否有更新
+        id: changed
+        env:
+          CUR_STABLE: ${{ steps.ver.outputs.stable }}
+          CUR_ALPHA: ${{ steps.ver.outputs.alpha }}
+          OLD_STABLE: ${{ steps.prev.outputs.old_stable }}
+          OLD_ALPHA: ${{ steps.prev.outputs.old_alpha }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          stable_changed=false
+          alpha_changed=false
+          [ "$CUR_STABLE" != "$OLD_STABLE" ] && stable_changed=true
+          [ -n "$CUR_ALPHA" ] && [ "$CUR_ALPHA" != "$OLD_ALPHA" ] && alpha_changed=true
+          if [ "$FORCE" = "true" ]; then
+            stable_changed=true
+            alpha_changed=true
+          fi
+          echo "stable_changed=$stable_changed" >> "$GITHUB_OUTPUT"
+          echo "alpha_changed=$alpha_changed" >> "$GITHUB_OUTPUT"
+          echo "stable: $OLD_STABLE -> $CUR_STABLE (changed=$stable_changed)"
+          echo "alpha:  $OLD_ALPHA -> $CUR_ALPHA (changed=$alpha_changed)"
+          if [ "$stable_changed" = false ] && [ "$alpha_changed" = false ]; then
+            echo "::notice::版本无变化，跳过本次构建（需要强制请手动触发并勾选 force）"
+          fi
+
       - name: 设置 QEMU
-        if: steps.ver.outputs.stable != steps.prev.outputs.old_stable || steps.ver.outputs.alpha != steps.prev.outputs.old_alpha || inputs.force
+        if: steps.changed.outputs.stable_changed == 'true' || steps.changed.outputs.alpha_changed == 'true'
         uses: docker/setup-qemu-action@v3
 
       - name: 设置 Docker Buildx
-        if: steps.ver.outputs.stable != steps.prev.outputs.old_stable || steps.ver.outputs.alpha != steps.prev.outputs.old_alpha || inputs.force
+        if: steps.changed.outputs.stable_changed == 'true' || steps.changed.outputs.alpha_changed == 'true'
         uses: docker/setup-buildx-action@v4
 
       - name: 登录 Docker Hub
-        if: steps.ver.outputs.stable != steps.prev.outputs.old_stable || steps.ver.outputs.alpha != steps.prev.outputs.old_alpha || inputs.force
+        if: steps.changed.outputs.stable_changed == 'true' || steps.changed.outputs.alpha_changed == 'true'
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
 
       - name: 构建并推送 stable（版本 tag + latest）
-        if: steps.ver.outputs.stable != steps.prev.outputs.old_stable || inputs.force
+        if: steps.changed.outputs.stable_changed == 'true'
         uses: docker/build-push-action@v6
         with:
           context: .
           file: deepseek-harness/Dockerfile
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/amd64
           push: true
           build-args: |
             DSH_VERSION=${{ steps.ver.outputs.stable }}
@@ -83,12 +108,12 @@ jobs:
           cache-to: type=gha,mode=max,scope=dsh-stable
 
       - name: 构建并推送 alpha（版本 tag + alpha）
-        if: steps.ver.outputs.alpha != '' && (steps.ver.outputs.alpha != steps.prev.outputs.old_alpha || inputs.force)
+        if: steps.changed.outputs.alpha_changed == 'true'
         uses: docker/build-push-action@v6
         with:
           context: .
           file: deepseek-harness/Dockerfile
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/amd64
           push: true
           build-args: |
             DSH_VERSION=${{ steps.ver.outputs.alpha }}
@@ -99,7 +124,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=dsh-alpha
 
       - name: 更新构建状态
-        if: steps.ver.outputs.stable != steps.prev.outputs.old_stable || steps.ver.outputs.alpha != steps.prev.outputs.old_alpha || inputs.force
+        if: steps.changed.outputs.stable_changed == 'true' || steps.changed.outputs.alpha_changed == 'true'
         run: |
           jq -n \
             --arg stable "${{ steps.ver.outputs.stable }}" \
