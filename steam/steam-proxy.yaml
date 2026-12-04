@@ -9,7 +9,7 @@
 #       type: http
 #       format: yaml
 #       behavior: domain
-#       url: https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam/steam-proxy.yaml
+#       url: https://raw.githubusercontent.com/summerscar/config/refs/heads/main/steam/steam-proxy.yaml
 #       path: ./rule_sets/steam-proxy.yaml
 #       interval: 86400
 #   rules:
