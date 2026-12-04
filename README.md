@@ -14,6 +14,9 @@
 | `media/tvbox-normal.json` | TVBox（正规） | 仅 39 个正规源（🎬）+ APTV 直播 |
 | `media/tvbox-adult.json` | TVBox（不正规） | 仅 30 个成人源（🔞）+ APTV 直播 |
 | `media/media-domains.yaml` | Clash / Mihomo | 媒体播放 CDN 域名规则集，包含 m3u8 主地址及其切片/TS 域名，供代理分流（通常设 DIRECT 直连），每周**增量**补充、只增不减 |
+| `media/steam-download.yaml` | Clash / Mihomo | Steam 下载 CDN 域名（含国区专属）→ DIRECT |
+| `media/steam-download-ip.yaml` | Clash / Mihomo | Steam 下载服务器 IP 段 → DIRECT（behavior: ipcidr） |
+| `media/steam-proxy.yaml` | Clash / Mihomo | Steam 商店/社区/聊天/API 域名 → 代理 |
 | `media/LunaTV/` | 备份 / 直接使用 | 上游 6 个原始配置文件的镜像：`LunaTV-config.json/.txt`、`jin18.json/.txt`、`jingjian.json/.txt` |
 
 ## 导入方式
@@ -80,6 +83,63 @@ rules:
 ```
 
 > 老版本 Clash 若不支持 rule provider，可直接把 `payload` 下的域名复制进自己的 `DOMAIN-SUFFIX` 规则。若你的客户端确实需要 `.mrs`，可用 `mihomo convert-ruleset domain yaml media-domains.yaml media-domains.mrs` 本地转换（该格式二进制、不便人工维护，故仓库默认提供 YAML）。
+
+## Steam 专用分流规则
+
+目标：**下载 CDN 直连**（快、不走代理流量），**商店/社区走代理**。由 `scripts/generate_steam_rules.py` 从内置清单生成（Steam 域名/IP 相对稳定，人工维护清单即可，无需定时任务）。
+
+rule-set 本身只带 `payload` 域名/IP，**策略由主配置引用 rule provider 时指定**，所以下载直连与商店代理是两个独立文件：
+
+| 文件 | behavior | 用途 | 引用策略 |
+|---|---|---|---|
+| `media/steam-download.yaml` | domain | 下载 CDN 域名（含国区专属） | `RULE-SET(steam-download, DIRECT)` |
+| `media/steam-download-ip.yaml` | ipcidr | 下载服务器 IP 段 | `RULE-SET(steam-download-ip, DIRECT)` |
+| `media/steam-proxy.yaml` | domain | 商店/社区/聊天/API | `RULE-SET(steam-proxy, <代理策略>)` |
+
+订阅地址（把 `<代理策略>` 换成你配置里的代理组名，如 `🚀 节点选择`）：
+
+```
+https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam-download.yaml
+https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam-download-ip.yaml
+https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam-proxy.yaml
+```
+
+Mihomo 完整配置示例：
+
+```yaml
+rule_providers:
+  steam-download:
+    type: http
+    format: yaml
+    behavior: domain
+    url: https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam-download.yaml
+    path: ./rule_sets/steam-download.yaml
+    interval: 86400
+  steam-download-ip:
+    type: http
+    format: yaml
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam-download-ip.yaml
+    path: ./rule_sets/steam-download-ip.yaml
+    interval: 86400
+  steam-proxy:
+    type: http
+    format: yaml
+    behavior: domain
+    url: https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam-proxy.yaml
+    path: ./rule_sets/steam-proxy.yaml
+    interval: 86400
+
+rules:
+  # 顺序很重要：download 必须先于 proxy 匹配。
+  # 因为 steamstatic.com 在代理清单里，而 fastly.steamstatic.com 是下载域名，
+  # Mihomo 用 DOMAIN-SUFFIX 语义，后者会被前者命中——download 放前面才能让下载直连。
+  - RULE-SET(steam-download, DIRECT)
+  - RULE-SET(steam-download-ip, DIRECT)
+  - RULE-SET(steam-proxy, 🚀 节点选择)   # 改成你的代理策略组名
+```
+
+> 域名清单带 DOMAIN-SUFFIX 语义：写 `steamcontent.com` 即覆盖 `*.steamcontent.com`，所以 payload 里不放通配符。引用来源：[linux.do 国区直连配置](https://linux.do/t/topic/280636)、[icemilk 精细拆分](https://www.icemilk.cc/archives/f5700483.html)、[robinxb Clash Verge 写法](https://robinxb.com/posts/2025/clash-verge-with-steam)。
 
 ## 自动更新
 

@@ -1,0 +1,27 @@
+# Steam store / community / chat domains -> proxy
+# Maintained by scripts/generate_steam_rules.py (edit the list there).
+# Rule-set behavior: domain
+# Intended policy: <your proxy policy>
+#
+# Usage in Mihomo main config:
+#   rule_providers:
+#     <name>:
+#       type: http
+#       format: yaml
+#       behavior: domain
+#       url: https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam-proxy.yaml
+#       path: ./rule_sets/steam-proxy.yaml
+#       interval: 86400
+#   rules:
+#     - RULE-SET(<name>, <your proxy policy>)
+payload:
+  - 'api.steampowered.com'
+  - 's.team'
+  - 'steam-chat.com'
+  - 'steamcommunity.com'
+  - 'steamgames.com'
+  - 'steamstatic.com'
+  - 'steamusercontent.com'
+  - 'store.steampowered.com'
+  - 'underlords.com'
+  - 'valvesoftware.com'

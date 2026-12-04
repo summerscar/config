@@ -1,0 +1,36 @@
+# Steam download CDN domains -> DIRECT
+# Maintained by scripts/generate_steam_rules.py (edit the list there).
+# Rule-set behavior: domain
+# Intended policy: DIRECT
+#
+# Usage in Mihomo main config:
+#   rule_providers:
+#     <name>:
+#       type: http
+#       format: yaml
+#       behavior: domain
+#       url: https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam-download.yaml
+#       path: ./rule_sets/steam-download.yaml
+#       interval: 86400
+#   rules:
+#     - RULE-SET(<name>, DIRECT)
+payload:
+  - 'cdn-cdn-ali.content.steamchina.com'
+  - 'cdn-qc.content.steamchina.com'
+  - 'cdn-ws.content.steamchina.com'
+  - 'cdn.mileweb.cs.steampowered.com.8686c.com'
+  - 'cm.steampowered.com'
+  - 'dl.steam.clngaa.com'
+  - 'dl.steam.ksyna.com'
+  - 'fastly.cdn.steampipe.steamcontent.com'
+  - 'fastly.steamstatic.com'
+  - 'st.dl.bscstorage.net'
+  - 'st.dl.eccdnx.com'
+  - 'st.dl.pinyuncloud.com'
+  - 'steamcdn-a.akamaihd.net'
+  - 'steamcontent.com'
+  - 'steampipe.steamcontent.tnkjmec.com'
+  - 'steampowered.com.8686c.com'
+  - 'steamserver.net'
+  - 'steamstatic.com.8686c.com'
+  - 'xz.pphimalayanrt.com'
