@@ -9,7 +9,7 @@
 #       type: http
 #       format: yaml
 #       behavior: domain
-#       url: https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam-download.yaml
+#       url: https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam/steam-download.yaml
 #       path: ./rule_sets/steam-download.yaml
 #       interval: 86400
 #   rules:

@@ -8,10 +8,10 @@ A rule-set YAML only carries a `payload` of domains (or IPs); the policy
 (DIRECT / proxy) is chosen where the rule provider is referenced in the main
 config. Therefore the two intents must be two separate rule-set files:
 
-    media/steam-download.yaml     -> RULE-SET(steam-download, DIRECT)
-    media/steam-proxy.yaml        -> RULE-SET(steam-proxy, <proxy policy>)
-    media/steam-download-ip.yaml  -> RULE-SET(steam-download-ip, DIRECT)
-                                     (behavior: ipcidr, IP segments only)
+    media/steam/steam-download.yaml     -> RULE-SET(steam-download, DIRECT)
+    media/steam/steam-proxy.yaml        -> RULE-SET(steam-proxy, <proxy policy>)
+    media/steam/steam-download-ip.yaml  -> RULE-SET(steam-download-ip, DIRECT)
+                                           (behavior: ipcidr, IP segments only)
 
 Domain sources (researched 2026-12):
   https://linux.do/t/topic/280636
@@ -27,9 +27,9 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MEDIA_DIR = os.path.join(ROOT, "media")
+MEDIA_DIR = os.path.join(ROOT, "media", "steam")
 
-RAW = "https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media"
+RAW = "https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam"
 
 # Download CDN domains -> DIRECT
 DOWNLOAD_DOMAINS = [

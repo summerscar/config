@@ -9,7 +9,7 @@
 #       type: http
 #       format: yaml
 #       behavior: ipcidr
-#       url: https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam-download-ip.yaml
+#       url: https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/steam/steam-download-ip.yaml
 #       path: ./rule_sets/steam-download-ip.yaml
 #       interval: 86400
 #   rules:
