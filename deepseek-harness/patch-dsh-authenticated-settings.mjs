@@ -7,6 +7,31 @@ const dshRoot = resolve(process.argv[2] ?? '/usr/local/lib/node_modules/@deepsee
 const requireFromDsh = createRequire(join(dshRoot, 'package.json'))
 const proxyAuthFlag = 'process.env.ONEPANEL_DSH_AUTH_PROXY === "1"'
 
+// Two supported connection architectures:
+//  - legacy (<= 0.2.2-rc.5): Connection.isAuthenticated(request, secure)
+//  - new (>= 0.2.3-alpha.1): webserver/authorize hook calling authentication.authenticate(facts)
+function patchLegacy(connection) {
+  const original = 'isAuthenticated(request, secure = false) {\n\t\treturn this.authenticate(request, secure)?.version === COOKIE_PAYLOAD_VERSION;'
+  const replacement = `isAuthenticated(request, secure = false) {\n\t\tif (${proxyAuthFlag}) return true;\n\t\treturn this.authenticate(request, secure)?.version === COOKIE_PAYLOAD_VERSION;`
+  const count = connection.split(original).length - 1
+  if (count === 0) return null
+  if (count !== 1 || connection.includes(replacement)) {
+    throw new Error(`unexpected legacy browser proxy authentication source shape: original=${count}`)
+  }
+  return connection.replace(original, () => replacement)
+}
+
+function patchModern(connection) {
+  const original = '\t\t\tif (policy === "anonymous") return { kind: "allow" };\n\t\t\tconst admission = this.authentication.authenticate(facts);'
+  const replacement = `\t\t\tif (policy === "anonymous") return { kind: "allow" };\n\t\t\tif (${proxyAuthFlag}) return { kind: "allow" };\n\t\t\tconst admission = this.authentication.authenticate(facts);`
+  const count = connection.split(original).length - 1
+  if (count === 0) return null
+  if (count !== 1 || connection.includes(replacement)) {
+    throw new Error(`unexpected modern browser proxy authentication source shape: original=${count}`)
+  }
+  return connection.replace(original, () => replacement)
+}
+
 async function packageRoot(name) {
   const manifestPath = requireFromDsh.resolve(`${name}/package.json`)
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
@@ -29,12 +54,11 @@ const connectionPath = join(
   'lib/index.js',
 )
 let connection = await readFile(connectionPath, 'utf8')
-connection = replaceOnce(
-  connection,
-  'isAuthenticated(request, secure = false) {\n\t\treturn this.authenticate(request, secure)?.version === COOKIE_PAYLOAD_VERSION;',
-  `isAuthenticated(request, secure = false) {\n\t\tif (${proxyAuthFlag}) return true;\n\t\treturn this.authenticate(request, secure)?.version === COOKIE_PAYLOAD_VERSION;`,
-  'browser proxy authentication',
-)
+const patched = patchLegacy(connection) ?? patchModern(connection)
+if (patched === null) {
+  throw new Error('browser proxy authentication patch: no known source shape matched')
+}
+connection = patched
 await writeFile(connectionPath, connection, 'utf8')
 
 if ((connection.split(proxyAuthFlag).length - 1) !== 1) {
