@@ -1,8 +1,8 @@
 # Media playback CDN domains collected from LunaTV-config sources.
 # Incremental: domains are only ever added, never removed.
 # Maintained weekly by .github/workflows/update-media-rules.yml
-# Generated: 2026-11-30 09:33 UTC
-# Total: 145 domains
+# Generated: 2026-12-07 09:33 UTC
+# Total: 167 domains
 #
 # Usage (Mihomo/Clash rule provider):
 #   rule_providers:
@@ -28,6 +28,11 @@ payload:
   - '2611.lbsl2026.com'
   - '2611.sysl2026.com'
   - '2611.v155p.com'
+  - '2612.fhv2026.com'
+  - '2612.lajiao2026.com'
+  - '2612.lbsl2026.com'
+  - '2612.sysl2026.com'
+  - '2612.v155p.com'
   - 'aim3u8.vip'
   - 'aits1.vip'
   - 'b2.bdzybf22.com'
@@ -39,8 +44,11 @@ payload:
   - 'bf4.qrtuv.com'
   - 'bfikuncdn.com'
   - 'c.baisiweiting.com'
+  - 'cdn.ryplay12.com'
   - 'cdn.yzzy30-play.com'
   - 'cdn.yzzy31-play.com'
+  - 'cdn.yzzyvip-29.com'
+  - 'cdn1.yzzyhd-play.com'
   - 'cdn4.ryplay4.com'
   - 'cklunlicaiji.com'
   - 'ckzy3.com'
@@ -54,6 +62,8 @@ payload:
   - 'hsckey.yzn6b.xyz'
   - 'hsckyun.yeffpe.com'
   - 'hsm3.hwzcfz.com'
+  - 'jpts1.top'
+  - 'jpxm3u8.com'
   - 'kkzycdn.com'
   - 'lbpl26.com'
   - 'lsbbf11.com'
@@ -64,6 +74,7 @@ payload:
   - 'play.hhuus.com'
   - 'play.ly166.com'
   - 'play.maoyanplay.top'
+  - 'play.modujx12.com'
   - 'play.modujx17.com'
   - 'play.xluuss.com'
   - 'sghiwygwns.com'
@@ -74,10 +85,13 @@ payload:
   - 'sryndbsfvd.com'
   - 'super.ffzy-online6.com'
   - 'svip.feifei-play.com'
+  - 'svip.high20-playback.com'
   - 'svip.ryiplay18.com'
   - 'svip.ryplay14.com'
   - 'svip.yzzy33-play.vip'
   - 't27.cdn2020.com'
+  - 'thm3u8.co'
+  - 'thts4.top'
   - 'ts1.yhzybf.com'
   - 'tsb3.bdzybf22.com'
   - 'tsbfask.com'
@@ -90,7 +104,12 @@ payload:
   - 'v.lfthirtytwo.com'
   - 'v.lzcdn27.com'
   - 'v.lzcdn31.com'
+  - 'v.xbduanju2026.com'
+  - 'v1.kuaichezym3u8.com'
   - 'v1.ppqrrs.com'
+  - 'v1.qqqrst.com'
+  - 'v1.rstuuv.com'
+  - 'v1.zuidazym3u8.com'
   - 'v10.adfg8.vip'
   - 'v10.ppqrrs.com'
   - 'v11.ppqrrs.com'
@@ -118,6 +137,7 @@ payload:
   - 'v4.ppqrrs.com'
   - 'v5.adfg8.vip'
   - 'v5.ppqrrs.com'
+  - 'v6.adfg8.vip'
   - 'v6.ppqrrs.com'
   - 'v7.adfg8.vip'
   - 'v7.ppqrrs.com'
@@ -141,6 +161,7 @@ payload:
   - 'vip.lz-cdn14.com'
   - 'vod.360zyx.vip'
   - 'vod.ffzy-bofang.com'
+  - 'vod.ffzy-plays50.com'
   - 'vod1.maowushi.com'
   - 'vod12.wgslsw.com'
   - 'vodcnd16.tix8opu.cn'
@@ -155,6 +176,7 @@ payload:
   - 'wjtsv4.wsyzyts.vip'
   - 'wjtsv5.wsyzyts.vip'
   - 'wjtsv7.wsyzyts.vip'
+  - 'xj8.cdn-99.cc'
   - 'xj9.cdn-99.cc'
   - 'xjzym3u-api.cdn-xj.cc'
   - 'yyv13.qwe132456.cc'
