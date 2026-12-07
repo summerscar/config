@@ -283,7 +283,7 @@ var IDS = Object.keys(APIS);
 var spider = {
   id: 'lunatv_all',
   name: 'LunaTV全源聚合',
-  version: '2026.12.6',
+  version: '2026.12.7',
   updateUrl: 'https://raw.githubusercontent.com/summerscar/config/refs/heads/main/media/hongguo-web.js',
   home: async function () {
     try {
