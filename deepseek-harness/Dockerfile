@@ -13,9 +13,10 @@ RUN apt-get update && \
 
 COPY deepseek-harness/patch-dsh-authenticated-settings.mjs /tmp/patch-dsh-authenticated-settings.mjs
 
+# Avoid esbuild crashes under CPU emulation during cross-platform builds.
 RUN npm install --prefix /tmp/dsh-browser-compat --no-audit --no-fund \
       core-js@3.51.0 esbuild@0.28.2 && \
-    node /tmp/patch-dsh-authenticated-settings.mjs
+    GODEBUG=asyncpreemptoff=1 node /tmp/patch-dsh-authenticated-settings.mjs
 
 FROM node:24-bookworm-slim
 
