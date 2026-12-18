@@ -28,6 +28,7 @@ from generate import UPSTREAM_URL, fetch_json, strip_proxy  # reuse upstream loa
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "media", "media-domains.yaml")
+FTY_SEED = os.path.join(ROOT, "media", "ftytv-domains.txt")
 
 SAMPLES_PER_SITE = 3      # how many titles to inspect per site
 PLAYLIST_DEPTH = 3        # master -> variant -> segments
@@ -163,9 +164,17 @@ def main():
             if m:
                 existing.add(m.group(1).strip().lower())
     print(f"existing domains in rule file: {len(existing)}")
+    # 饭太硬播放域名种子（本地无头工具抓取后写入，CI 只读取）
+    fty_seeds = set()
+    if os.path.exists(FTY_SEED):
+        for line in open(FTY_SEED, encoding="utf-8"):
+            h = line.strip().lower()
+            if h and not h.startswith("#") and valid_host(h):
+                fty_seeds.add(h)
+    print(f"seeded 饭太硬 domains: {len(fty_seeds)}")
 
     print(f"probing {len(sites)} sites (up to {SAMPLES_PER_SITE} titles each)")
-    all_hosts = set(existing)          # seed with history so nothing is ever dropped
+    all_hosts = set(existing) | fty_seeds  # seed with history so nothing is ever dropped
     new_hosts = set()
     with ThreadPoolExecutor(max_workers=12) as ex:
         futures = {ex.submit(probe_site, s): s for s in sites}
@@ -188,9 +197,10 @@ def main():
     print(f"new domains added this run: {len(new_hosts)}" + (f" -> {sorted(new_hosts)[:10]}" if new_hosts else ""))
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
-        "# Media playback CDN domains collected from LunaTV-config sources.",
+        "# Media playback CDN domains collected from LunaTV-config and 饭太硬 headless sources.",
         "# Incremental: domains are only ever added, never removed.",
         "# Maintained weekly by .github/workflows/update-media-rules.yml",
+        "# Includes LunaTV probing + local 饭太硬 domain seed (media/ftytv-domains.txt)",
         f"# Generated: {stamp}",
         f"# Total: {len(domains)} domains",
         "#",

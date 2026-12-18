@@ -1,0 +1,31 @@
+# Playback hosts harvested from 饭太硬 headless sources (zone media space).
+# Maintained locally by media-assistant/scripts/update_fty_domain_seed.py.
+# Consumed by scripts/generate_media_rules.py as an incremental seed.
+c1.rrcdnbf2.com
+drive.uc.cn
+fengbao13.com
+p.bvvvvvvvvv1f.com
+pan.baidu.com
+pan.quark.cn
+play.dyttzyv.com
+s3.bfllvip.com
+setup.ffzy-ting.com
+super.ffzy-online6.com
+svip.dyttplay1.com
+svip.feifei-play.com
+svip.xgplay13.com
+svip.xgplay17.com
+svip.xgplay20.com
+v.cdnlz17.com
+v.cdnlz28.com
+v.fengbao14.com
+v.fengbao15.com
+v.lzcdn27.com
+vip.dytt-film.com
+vip.dytt-hot.com
+vip.dytt-kan.com
+vip.ffzy-online.com
+vip.lzcdn2.com
+vod.ffzy-bofang.com
+vod1.maowushi.com
+vod2.maowushi.com

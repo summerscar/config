@@ -1,8 +1,9 @@
-# Media playback CDN domains collected from LunaTV-config sources.
+# Media playback CDN domains collected from LunaTV-config and 饭太硬 headless sources.
 # Incremental: domains are only ever added, never removed.
 # Maintained weekly by .github/workflows/update-media-rules.yml
-# Generated: 2026-12-14 15:22 UTC
-# Total: 188 domains
+# Includes LunaTV probing + local 饭太硬 domain seed (media/ftytv-domains.txt)
+# Generated: 2026-12-18 18:50 UTC
+# Total: 208 domains
 #
 # Usage (Mihomo/Clash rule provider):
 #   rule_providers:
@@ -44,6 +45,7 @@ payload:
   - 'bf4.qrtuv.com'
   - 'bfikuncdn.com'
   - 'c.baisiweiting.com'
+  - 'c1.rrcdnbf2.com'
   - 'cdn.power34play.vip'
   - 'cdn.ryplay12.com'
   - 'cdn.yzzy30-play.com'
@@ -54,7 +56,9 @@ payload:
   - 'cklunlicaiji.com'
   - 'ckzy3.com'
   - 'dpew.erlgnf.com'
+  - 'drive.uc.cn'
   - 'ergeirfmdfas.com'
+  - 'fengbao13.com'
   - 'g.xlzyd.com'
   - 'gazbe.gmttj.com'
   - 'hd.kuktxu.com'
@@ -72,6 +76,8 @@ payload:
   - 'lsbbf12.com'
   - 'p.bvvvvvvvvv1f.com'
   - 'p.jisuts.com'
+  - 'pan.baidu.com'
+  - 'pan.quark.cn'
   - 'play.dyttzyv.com'
   - 'play.hhuus.com'
   - 'play.ly166.com'
@@ -79,6 +85,8 @@ payload:
   - 'play.modujx12.com'
   - 'play.modujx17.com'
   - 'play.xluuss.com'
+  - 's3.bfllvip.com'
+  - 'setup.ffzy-ting.com'
   - 'sghiwygwns.com'
   - 'sm.tsbfzy.com'
   - 'snv13.tscjzy.com'
@@ -86,10 +94,14 @@ payload:
   - 'snv15.tscjzy.com'
   - 'sryndbsfvd.com'
   - 'super.ffzy-online6.com'
+  - 'svip.dyttplay1.com'
   - 'svip.feifei-play.com'
   - 'svip.high20-playback.com'
   - 'svip.ryiplay18.com'
   - 'svip.ryplay14.com'
+  - 'svip.xgplay13.com'
+  - 'svip.xgplay17.com'
+  - 'svip.xgplay20.com'
   - 'svip.yzzy33-play.vip'
   - 't27.cdn2020.com'
   - 'thm3u8.co'
@@ -100,8 +112,11 @@ payload:
   - 'tsbfnxx.com'
   - 'ukzy.ukubf8.com'
   - 'ukzyvod3.ukubf5.com'
+  - 'v.cdnlz17.com'
+  - 'v.cdnlz28.com'
   - 'v.didibo2.com'
   - 'v.fengbao14.com'
+  - 'v.fengbao15.com'
   - 'v.gsuus.com'
   - 'v.lfthirtytwo.com'
   - 'v.lzcdn27.com'
@@ -174,16 +189,22 @@ payload:
   - 'video9.bpzy1.com'
   - 'vip.dytt-cine.com'
   - 'vip.dytt-cinema.com'
+  - 'vip.dytt-film.com'
+  - 'vip.dytt-hot.com'
+  - 'vip.dytt-kan.com'
   - 'vip.dytt-network.com'
+  - 'vip.ffzy-online.com'
   - 'vip.ffzy-online5.com'
   - 'vip.ffzy-play5.com'
   - 'vip.lz-cdn14.com'
+  - 'vip.lzcdn2.com'
   - 'vod.360zyx.vip'
   - 'vod.feifei-kan.com'
   - 'vod.ffzy-bofang.com'
   - 'vod.ffzy-plays50.com'
   - 'vod1.maowushi.com'
   - 'vod12.wgslsw.com'
+  - 'vod2.maowushi.com'
   - 'vodcnd16.tix8opu.cn'
   - 'vodcnd17.sbjxc.com'
   - 'vodcnd17.tix8opu.cn'
