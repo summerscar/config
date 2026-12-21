@@ -2,8 +2,8 @@
 # Incremental: domains are only ever added, never removed.
 # Maintained weekly by .github/workflows/update-media-rules.yml
 # Includes LunaTV probing + local 饭太硬 domain seed (media/ftytv-domains.txt)
-# Generated: 2026-12-18 10:52 UTC
-# Total: 224 domains
+# Generated: 2026-12-21 06:58 UTC
+# Total: 243 domains
 #
 # Usage (Mihomo/Clash rule provider):
 #   rule_providers:
@@ -87,6 +87,7 @@ payload:
   - 'play.modujx12.com'
   - 'play.modujx17.com'
   - 'play.xluuss.com'
+  - 'player.yzzy38-play.vip'
   - 'player.yzzyvip-35.com'
   - 's3.bfllvip.com'
   - 'setup.ffzy-ting.com'
@@ -100,11 +101,13 @@ payload:
   - 'svip.dyttplay1.com'
   - 'svip.feifei-play.com'
   - 'svip.high20-playback.com'
+  - 'svip.high25-playback.com'
   - 'svip.ryiplay18.com'
   - 'svip.ryplay14.com'
   - 'svip.xgplay13.com'
   - 'svip.xgplay17.com'
   - 'svip.xgplay20.com'
+  - 'svip.yyzy-play.vip'
   - 'svip.yzzy33-play.vip'
   - 't0.97img.com'
   - 't27.cdn2020.com'
@@ -117,6 +120,7 @@ payload:
   - 'ukzy.ukubf3.com'
   - 'ukzy.ukubf8.com'
   - 'ukzyvod3.ukubf5.com'
+  - 'v.baofeng9.com'
   - 'v.cdnlz17.com'
   - 'v.cdnlz28.com'
   - 'v.didibo2.com'
@@ -165,6 +169,10 @@ payload:
   - 'v5.adfg8.vip'
   - 'v5.kuaichezym3u8.com'
   - 'v5.ppqrrs.com'
+  - 'v5.qqqrst.com'
+  - 'v5.rstu6.com'
+  - 'v5.rstuuv.com'
+  - 'v5.zuidazym3u8.com'
   - 'v6.adfg8.vip'
   - 'v6.kuaichezym3u8.com'
   - 'v6.ppqrrs.com'
@@ -175,9 +183,11 @@ payload:
   - 'v7.kuaichezym3u8.com'
   - 'v7.ppqrrs.com'
   - 'v8.adfg8.vip'
+  - 'v8.kuaichezym3u8.com'
   - 'v8.ppqrrs.com'
   - 'v8.qqqrst.com'
   - 'v9.adfg8.vip'
+  - 'v9.kuaichezym3u8.com'
   - 'v9.ppqrrs.com'
   - 'video.msn17.com'
   - 'video16.bpzy1.com'
@@ -189,10 +199,13 @@ payload:
   - 'video21.hav36.com'
   - 'video24.hav36.com'
   - 'video24.msn17.com'
+  - 'video3.hav36.com'
   - 'video30.hav36.com'
   - 'video31.bpzy1.com'
   - 'video31.hav36.com'
+  - 'video33.hav36.com'
   - 'video34.bpzy1.com'
+  - 'video34.msn17.com'
   - 'video35.hav36.com'
   - 'video36.bpzy1.com'
   - 'video36.msn17.com'
@@ -200,7 +213,11 @@ payload:
   - 'video40.msn17.com'
   - 'video44.hav36.com'
   - 'video45.bpzy1.com'
+  - 'video47.bpzy1.com'
+  - 'video49.hav36.com'
+  - 'video5.bpzy1.com'
   - 'video55.bpzy1.com'
+  - 'video7.msn17.com'
   - 'video9.bpzy1.com'
   - 'vip.dytt-cine.com'
   - 'vip.dytt-cinema.com'
@@ -221,6 +238,7 @@ payload:
   - 'vod1.maowushi.com'
   - 'vod12.wgslsw.com'
   - 'vod2.maowushi.com'
+  - 'vodcnd16.sbjxc.com'
   - 'vodcnd16.tix8opu.cn'
   - 'vodcnd17.sbjxc.com'
   - 'vodcnd17.tix8opu.cn'
@@ -240,3 +258,4 @@ payload:
   - 'yyv13.qwe132456.cc'
   - 'yyv14.qwe132456.cc'
   - 'yyv15.qwe132456.cc'
+  - 'yzzy.play-cdn10.com'
